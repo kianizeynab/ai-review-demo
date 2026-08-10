@@ -5,7 +5,9 @@ app = Flask(__name__)
 
 # ========== باگ شماره ۱: آسیب‌پذیری SQL Injection ==========
 def get_user_data(user_id):
-    # این کد به شدت آسیب‌پذیر است!
+    # باگ جدید: هیچ بررسی نمیشه که user_id از نوع عدد هست یا نه!
+    if user_id is None:
+        return []
     conn = sqlite3.connect('users.db')
     cursor = conn.cursor()
     query = f"SELECT * FROM users WHERE id = {user_id}"
